@@ -399,6 +399,12 @@ return [
                 ],
             ],
         ], 
+        ['header' => 'LIBROS DE REGALO'],
+        [
+            'text' => 'Cargados',
+            'url'  => 'admin/settings',
+            'icon' => 'fas fa-fw fa-cloud',
+        ],
        /* ['header' => 'CONFIGURACIÓN'],
         [
             'text' => 'profile',

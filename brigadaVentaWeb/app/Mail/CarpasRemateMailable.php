@@ -1,0 +1,35 @@
+<?php
+
+namespace App\Mail;
+
+use Illuminate\Bus\Queueable;
+use Illuminate\Contracts\Queue\ShouldQueue;
+use Illuminate\Mail\Mailable;
+use Illuminate\Queue\SerializesModels;
+
+class CarpasRemateMailable extends Mailable
+{
+    use Queueable, SerializesModels;
+    public $mailMessage; 
+    /**
+     * Create a new message instance.
+     *
+     * @return void
+     */
+    public function __construct($mailMessage)
+    {
+        $this->mailMessage = $mailMessage;
+    }
+
+    /**
+     * Build the message.
+     *
+     * @return $this
+     */
+    public function build()
+    {
+        $archivo = $this->mailMessage['carpaPDF'];
+        return $this->view('emails.carpasRemate')->subject('Montaje Remate de Libros')->attachFromStorage('PLANO_REMATE_AGOSTO_23.pdf')
+        ->attachFromStorage($archivo);
+    }
+}
